@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SMK Negeri 1 Indralaya Selatan</title>
+  <meta name="description" content="Situs resmi SMK Negeri 1 Indralaya Selatan - Profil sekolah, jurusan, fasilitas, galeri, dan kontak.">
+  <meta name="author" content="SMK Negeri 1 Indralaya Selatan">
+  <link rel="icon" href="https://via.placeholder.com/80x80.png?text=Logo">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --green-1: #0f9d58;
+      --green-2: #2bb673;
+      --bg: #f6faf6;
+      --card: #ffffff;
+      --muted: #667070;
+      --accent: #0b6f44;
+      --radius: 12px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg), #eef8ef 60%);
+      color: #0a2e20;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-bottom: 80px; /* for bottom nav */
+    }
+
+    /* Header */
+    .topbar{
+      top: 0;
+      z-index: 1200;
+      background: linear-gradient(90deg,var(--green-1), var(--green-2));
+      color: white;
+      padding: 12px 30px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      box-shadow: 0 4px 14px rgba(11,111,68,0.12);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    .logo{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .logo img{width:44px;height:px;border-radius:0px;object-fit:cover;border:0px solid rgba(255,255,255,0.12)}
+    .school-title{font-weight:700;font-size:16px;line-height:1}
+    .school-sub{font-size:12px;opacity:0.95}
+
+    /* Container */
+    .container{
+      width:94%;
+      max-width:980px;
+      margin:14px auto 80px;
+    }
+
+    /* Hero */
+    .hero{
+      background: linear-gradient(180deg, rgba(11,111,68,0.06), rgba(43,182,115,0.03));
+      border-radius: var(--radius);
+      padding:16px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      box-shadow: 0 6px 18px rgba(11,111,68,0.06);
+      margin-bottom:14px;
+    }
+    .hero-left{
+      flex:1;
+    }
+    .hero h1{font-size:20px;margin-bottom:6px}
+    .hero p{font-size:13px;color:var(--muted);margin-bottom:8px}
+    .hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{
+      padding:8px 12px;border-radius:999px;border:none;
+      font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;
+    }
+    .btn-primary{
+      background: linear-gradient(90deg,var(--green-1),var(--green-2));
+      color:white;box-shadow:0 8px 22px rgba(11,111,68,0.14);
+    }
+    .btn-outline{
+      background:transparent;border:1px solid rgba(11,111,68,0.12);color:var(--accent)
+    }
+
+    .hero-photo{
+      width:50%;
+      height:px;
+      border-radius:20px;
+      overflow:hidden;
+      border: 1px solid rgba(11,111,68,0.06);
+      flex-shrink:0;
+    }
+    .hero-photo img{width:100%;height:100%;object-fit:cover}
+
+    /* Section */
+    section.card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:14px;
+      margin-bottom:14px;
+      box-shadow: 0 6px 20px rgba(3,45,17,0.03);
+    }
+    .section-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-bottom:10px;
+    }
+    .section-title h2{font-size:16px;color:var(--accent)}
+    .section-sub{font-size:13px;color:var(--muted)}
+
+    /* Cards grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+      gap:10px;
+      margin-top:8px;
+    }
+    .small-card{
+      border-radius:10px;padding:12px;background:#e9f6eb;border:1px solid rgba(11,111,68,0.04);
+    }
+    .small-card h3{font-size:14px;margin-bottom:6px}
+    .small-card p{font-size:13px;color:var(--muted);line-height:1.4}
+	.small-card a{display:block;color:var(--000);font-weight:600;text-decoration:none;margin-top:6px}
+
+    /* Fasilitas / daftar */
+    .list-item{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.04);background:#fff}
+    .list-item i{width:38px;height:38px;border-radius:8px;background:linear-gradient(180deg,var(--green-1),var(--green-2));color:white;display:flex;align-items:center;justify-content:center}
+    .list-item .meta{font-size:13px;color:var(--muted)}
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(6,1fr);
+      gap:6px;
+    }
+    .gallery img{width:100%;height:80px;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform .25s}
+    .gallery img:hover{transform:scale(1.6)}
+
+    /* Big gallery view */
+    .big-view{
+      width:100%;height:220px;border-radius:10px;overflow:hidden;margin-bottom:8px;
+      background:#e9f6eb;display:flex;align-items:center;justify-content:center;
+    }
+    .big-view img{width:100%;height:100%;object-fit:cover}
+
+    /* Contact */
+    .contact-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;
+    }
+    .contact-card{
+      border-radius:10px;padding:10px;background:#fff;border:1px solid rgba(0,0,0,0.04);text-align:center;
+    }
+    .contact-card a{display:block;color:var(--accent);font-weight:600;text-decoration:none;margin-top:6px}
+
+    /* Bottom navigation (mobile style) */
+    .bottom-nav{
+      position:fixed;left:0;right:0;bottom:0;height:62px;background:linear-gradient(90deg,var(--green-1),var(--green-2));
+      display:flex;align-items:center;justify-content:space-around;gap:6px;padding:6px 10px;z-index:1500;border-top-left-radius:10px;border-top-right-radius:10px;
+      box-shadow:0 -6px 18px rgba(11,111,68,0.16);
+    }
+    .bn-item{flex:1;text-align:center;color:white;text-decoration:none;font-size:12px;font-weight:700}
+    .bn-item i{display:block;font-size:18px;margin-bottom:4px}
+
+    /* Floating action (quick absensi) */
+    .fab{
+      position:fixed;right:18px;bottom:78px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      background:var(--green-1);color:white;box-shadow:0 10px 24px rgba(11,111,68,0.18);cursor:pointer;z-index:1600;
+    }
+
+    /* Responsive tweaks */
+    @media(min-width:900px){
+      .container{max-width:1100px}
+      .gallery img{height:120px}
+      .big-view{height:360px}
+      .bottom-nav{display:none} /* on desktop show top nav if needed */
+      body{padding-bottom:28px}
+    }
+
+    /* small tweaks */
+    small.muted{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--green-2),var(--green-1));color:white;font-weight:700;font-size:12px}
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar" role="banner" id="profil" >
+    <div class="logo" aria-hidden="false">
+      <!-- Ganti src dengan logo asli sekolah -->
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEAVhietCBDPlFLNy6q40CC5VrRPW1Kh2yRdAbO7n2Fw1Z84oZMdmXmziTpHNSuD9sZWcO7fzaMGXguW8_LeUPUSvUPfCILbYTDKlenpBEv2yINKoXNqdVH1viwbUFWAm539jl7dsvHRQ1/s1600/Untitled.jpg" alt="Logo SMK Negeri 1 Indralaya Selatan">
+      <div>
+        <div class="school-title">SMK Negeri 1 Indralaya Selatan</div>
+        <div class="school-sub">Sekolah Menengah Kejuruan — Unggul & Siap Kerja</div>
+      </div>
+    </div>
+    <div style="margin-left:auto;font-size:13px;">
+      <span class="badge">INTAN</span>
+    </div>
+  </div>
+
+  <main class="container" role="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <h1 id="hero-title">Selamat Datang di SMK INTAN	</h1>
+        <p>Menyiapkan lulusan terampil, profesional, dan siap masuk dunia kerja melalui kurikulum praktik dan kerja industri.</p>
+        <small class="muted" style="display:block;margin-top:8px"></small>
+      </div>
+      <div class="hero-photo" aria-hidden="true">
+        <img src="https://asset-2.tribunnews.com/sumsel/foto/bank/images/Sudah-Bayar-Rp18-Juta-Siswa-SMKN-1-Indralaya-Selatan-di-Ogan-Ilir-Ngeluh-Tak-Kunjung-Dapat-Seragam.jpg" alt="Gedung Sekolah">
+      </div>
+    </section>
+
+    <!-- Profil Sekolah (dengan Visi-Misi-Tujuan-Motto) -->
+    <section  id="profil1"  class="card" aria-labelledby="profil-title">
+      <div class="section-title">
+        <h2 id="profil-title">Profil Sekolah</h2>
+        <div class="section-sub">Sekilas tentang SMK Negeri 1 Indralaya Selatan</div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="flex:1">
+		<small class="muted" style="display:block;margin-top:8px">
+          <p><strong>VISI</strong></p>
+          <p>“SEKOLAH BERKUALITAS, BERAKHLAK, BERWAWASAN GLOBAL”</p>
+<br>
+          <p><strong>MISI</strong></p>
+          <ol style="margin-left:18px;color:var(--muted);line-height:1.6">
+            <li>Menyelenggarakan pembelajaran yang efektif.</li>
+            <li>Menumbuh kembangkan semangat keunggulan.</li>
+            <li>Mendorong siswa untuk meningkatkan motivasi dan prestasi.</li>
+            <li>Menumbuh kembangkan wawasan wiyata mandala.</li>
+            <li>Menumbuh kembangkan pengamalan ajaran agama.</li>
+            <li>Memberikan bekal keterampilan bagi lulusan.</li>
+          </ol>
+<br>
+          <p><strong>TUJUAN SEKOLAH</strong></p>
+          <ol style="margin-left:18px;color:var(--muted);line-height:1.6">
+            <li>Meningkatkan kompetensi peserta didik dalam bidang teknologi, <p>baik Kelistrikan maupun Ilmu Komputer.</li>
+            <li>Mengeluarkan lulusan-lulusan yang profesional di bidangnya.</li>
+            <li>Menjadikan siswa-siswi SMK Negeri 1 Indralaya Selatan yang <p>berakhlak mulia dan berbudi pekerti luhur.</li>
+          </ol>
+<br>
+          <p><strong>MOTTO SEKOLAH</strong></p>
+          <p style="font-weight:700; margin-top:6px">“TAJAM, TANGGUH, TERPUJI, dan TERDEPAN”</p>
+		  </small></p>
+        </div>
+
+        <div style="width:100px">
+          <small class="muted">Jumlah Guru</small>
+          <div style="font-weight:800;font-size:20px;margin-top:px">100+</div>
+		  <small class="muted">Terdiri dari Pendidik dan Tenaga Kependidikan</small>
+<br><br>  <small class="muted">Jumlah Siswa</small>
+          <div style="font-weight:800;font-size:20px;margin-top:px">1200+</div>
+          <small class="muted">Terdiri dari 7 Program Keahlian</small>
+        </div>
+		
+      </div>
+    </section>
+	
+    <!-- Jurusan -->
+    <section id="jurusan" class="card" aria-labelledby="jurusan-title">
+      <div class="section-title">
+        <h2 id="jurusan-title">Kompetensi / Jurusan</h2>
+        <div class="section-sub">Jurusan unggulan yang kami buka</div>
+      </div>
+
+      <div class="grid" role="list">
+		
+        <div class="small-card" role="listitem">
+          <center><a href="titl.html">Teknik Instalasi Tenaga Lsitrik (TITL)</a>
+        </div>
+
+        <div class="small-card" role="listitem">
+          <center><a href="tkj.html">Teknik Komputer & Jaringan (TKJ)</a>
+        </div>
+		
+        <div class="small-card" role="listitem">
+          <center><a href="meka.html">Teknink Mekatronika (TM)</a>
+        </div>
+
+        <div class="small-card" role="listitem">
+          <center><a href="rpl.html">Rekayasa Perangkat Lunak (RPL)</a>
+        </div>
+
+        <div class="small-card" role="listitem">
+          <center><a href="pspt.html">(PSPT)</a>
+        </div>
+
+        <div class="small-card" role="listitem">
+          <center><a href="apat.html">Agribisnis Perikanan Air Tawar (APAT)</a>
+        </div>
+
+        <div class="small-card" role="listitem">
+          <center><a href="tpl.html">Teknik Pengelasan (TPL)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fasilitas -->
+    <section id="fasilitas" class="card" aria-labelledby="fasilitas-title">
+      <div class="section-title">
+        <h2 id="fasilitas-title">Fasilitas Laboratorium & Workshop</h2>
+        <div class="section-sub">Dukungan sarana praktik untuk siswa</div>
+      </div>
+
+      <div style="display:grid;gap:10px">
+        <div class="list-item">
+          <i class="fa-solid fa-microchip"></i>
+          <div>
+            <div style="font-weight:700">Laboratorium Elektronika & Mikrokontroler</div>
+            <div class="meta">Board Arduino, sensor, osiloskop, dan peralatan praktek.</div>
+          </div>
+        </div>
+
+        <div class="list-item">
+          <i class="fa-solid fa-robot"></i>
+          <div>
+            <div style="font-weight:700">Workshop Robotika & Mekatronika</div>
+            <div class="meta">Robot mobile, aktuator, PLC, dan sistem otomasi sederhana.</div>
+          </div>
+        </div>
+
+        <div class="list-item">
+          <i class="fa-solid fa-network-wired"></i>
+          <div>
+            <div style="font-weight:700">Lab Jaringan & Server</div>
+            <div class="meta">Router, switch, server mini untuk praktik TKJ.</div>
+          </div>
+        </div>
+
+        <div class="list-item">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <div>
+            <div style="font-weight:700">Ruang Kelas Digital</div>
+            <div class="meta">Proyektor, laptop, LMS, dan perangkat presentasi.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="card" aria-labelledby="galeri-title">
+      <div class="section-title">
+        <h2 id="galeri-title">Galeri Kegiatan</h2>
+        <div class="section-sub">Kegiatan praktikum, lomba, dan kunjungan industri</div>
+      </div>
+
+      <div class="big-view" id="bigView">
+        <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=0b7f1f3f4b0b8a9f6c2d6a1e2b5c3d4e" alt="Kegiatan Sekolah" id="bigViewImg">
+      </div>
+
+      <div class="gallery" aria-hidden="false">
+        <!-- Ganti src tiap gambar dengan foto sekolah sebenarnya -->
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=b7f3c9f0ed2f1a2c3e9e5d4b6c0a6f1a" alt="Foto 1" onclick="setBig(this)">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6a5b7c9d2f8b0c1d3e4f5a6b7c8d9e0f" alt="Foto 2" onclick="setBig(this)">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5c6b7d8e9f0a1b2c3d4e5f6a7b8c9d0e" alt="Foto 3" onclick="setBig(this)">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d" alt="Foto 4" onclick="setBig(this)">
+        <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d" alt="Foto 5" onclick="setBig(this)">
+        <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f" alt="Foto 6" onclick="setBig(this)">
+      </div>
+    </section>
+
+    <!-- Prestasi -->
+    <section id="prestasi" class="card" aria-labelledby="prestasi-title">
+      <div class="section-title">
+        <h2 id="prestasi-title">Prestasi & Kegiatan</h2>
+        <div class="section-sub">Beberapa prestasi siswa dan program unggulan</div>
+      </div>
+
+      <ul style="list-style:disc;margin-left:18px;color:var(--muted);line-height:1.6">
+        <li>Juara LKS bidang Otomasi Industri tingkat nasional</li>
+		<li>Juara LKS bidang Mekatronika tingkat provinsi</li>
+        <li>Program magang industri ke Jepang</li>
+        <li>Proyek kewirausahaan siswa (start-up sederhana)</li>
+      </ul>
+    </section>
+
+
+
+    <!-- Kontak & SPMB -->
+    <section id="kontak" class="card" aria-labelledby="kontak-title">
+      <div class="section-title">
+        <h2 id="kontak-title">Kontak & Pendaftaran</h2>
+        <div class="section-sub">Hubungi kami untuk informasi pendaftaran</div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div style="font-weight:800">Alamat</div>
+          <div style="margin-top:6px;color:var(--muted)">Jl. Raya Tanah Tinggi, Desa Meranjat I, Kec. Indralaya Selatan, Kab. Ogan Ilir, Prov. Sumatera Selatan, Kode Pos 30662.</div>
+        </div>
+        <div class="contact-card">
+          <div style="font-weight:800">Pendaftaran (SPMB)</div>
+          <div style="margin-top:6px;color:var(--muted)">Klik untuk informasi pendaftaran</div>
+          <a href="#spmb" onclick="alert('Siapkan formulir pendaftaran dan berkas. Link pendaftaran akan diupdate sekolahkan.');return false">Info SPMB</a>
+        </div>
+        <div class="contact-card">
+          <div style="font-weight:800">Telepon</div>
+          <div style="margin-top:6px;color:var(--muted)">(021) - (nomor)</div>
+        </div>
+        <div class="contact-card">
+          <div style="font-weight:800">Email</div>
+          <a href="">Kirim Email</a>
+        </div>
+
+      </div>
+    </section>
+	
+	
+    <!-- Video Profil -->
+    <section class="card" aria-labelledby="video-title">
+      <div class="section-title">
+        <h2 id="video-title">Video Profil Sekolah</h2>
+        <div class="section-sub">Tonton video ringkasan kegiatan kami</div>
+      </div>
+				  <center>
+					<iframe src="https://www.youtube.com/embed/18btDdUpM90"
+							frameborder="0"
+							allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+							allowfullscreen></iframe>
+				  </center>
+    </section>
+	
+	
+    <!-- Footer small -->
+    <section class="card" aria-hidden="true" style="text-align:center;font-size:13px;color:var(--muted)">
+      <div>© <span id="year"></span> SMK Negeri 1 Indralaya Selatan</div>
+      <small class="muted">Dikembangkan untuk keperluan informasi sekolah — Ganti gambar dan teks sesuai data nyata</small>
+    </section>
+  </main>
+
+  <!-- FAB untuk absensi / cepat -->
+  <div class="fab" title="Absensi / Kontak Cepat" onclick="openAbsensi()">
+    <i class="fa-solid fa-phone"></i>        
+  </div>
+
+  <!-- Bottom navigation -->
+  <nav class="bottom-nav" role="navigation" aria-label="Menu bawah">
+    <a class="bn-item" href="#profil"><i class="fa-solid fa-house"></i>Beranda</a>
+    <a class="bn-item" href="#jurusan"><i class="fa-solid fa-graduation-cap"></i>Jurusan</a>
+    <a class="bn-item" href="#galeri"><i class="fa-solid fa-images"></i>Galeri</a>
+    <a class="bn-item" href="#kontak"><i class="fa-solid fa-envelope"></i>Kontak</a>
+    <a class="bn-item" href="#prestasi"><i class="fa-solid fa-trophy"></i>Prestasi</a>
+  </nav>
+
+  <!-- Simple Absensi Modal (native prompt) -->
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Gallery big view change
+    function setBig(el){
+      const big = document.getElementById('bigViewImg');
+      big.src = el.src;
+      // smooth fade
+      big.style.opacity = 0;
+      setTimeout(()=> big.style.opacity = 1, 100);
+    }
+
+    // FAB action: quick absensi (simple)
+    function openAbsensi(){
+      const nama = prompt("Absensi cepat - Masukkan nama:");
+      if(!nama) return alert("Absensi dibatalkan.");
+      const kelas = prompt("No WA");
+      if(!kelas) return alert("Absensi dibatalkan.");
+      alert("Absensi diterima:\\nNama: " + nama + "\\nKelas: " + kelas + "\\n(Tautan absensi online bisa dihubungkan ke server/Telegram/Google Forms)");
+      // TODO: integrasikan API Telegram / Google Forms sesuai kebutuhan (jangan menyimpan token di sisi klien)
+    }
+
+    // Improve accessibility: smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+
+    // Optional: lazy loading images (modern browsers)
+    document.querySelectorAll('.gallery img, .hero-photo img, .big-view img').forEach(img=>{
+      img.loading = 'lazy';
+    });
+
+    // Keyboard shortcut: press "g" to go to Galeri (useful on desktop)
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'g' || e.key === 'G'){
+        location.hash = '#galeri';
+      }
+    });
+  </script>
+</body>
+</html>
